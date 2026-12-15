@@ -52,4 +52,20 @@ Simply fill in your `projectId` and click SEND. Optionally, you can supply value
 
 ![image](https://user-images.githubusercontent.com/10993097/119813507-09295980-bef2-11eb-970e-42119cf4ffd8.png)
 
+## Regenerating the collections
+
+`postmanCollection.json` and `postmanDataCollection.json` are generated from the OpenAPI specs published in [languagecloud-api-docs](https://github.com/RWS/languagecloud-api-docs/tree/main/articles/LCPublicAPI/api).
+
+To update them, run the **Build Postman collections** workflow from the Actions tab. Pick the branch to commit to (usually `develop`) and the `languagecloud-api-docs` branch, tag or commit to build from. The workflow commits only when the generated collections change.
+
+The requests are regenerated from the spec. The collection info, auth, variables, the `Authentication (Start Here)` folder and existing request ids are kept from the current file, so edit those directly in the JSON.
+
+To run the generator locally (Node.js 22+):
+
+```bash
+cd scripts && npm ci && cd ..
+node scripts/generate-collection.mjs --spec https://raw.githubusercontent.com/RWS/languagecloud-api-docs/main/articles/LCPublicAPI/api/Public-API.v1.json --collection postmanCollection.json
+node scripts/generate-collection.mjs --spec https://raw.githubusercontent.com/RWS/languagecloud-api-docs/main/articles/LCPublicAPI/api/Data-Bridge-API.v1.json --collection postmanDataCollection.json
+```
+
 
